@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Recipient {
+  id        Int      @id @default(autoincrement())
+  document  String   @unique
+  firstName String
+  lastName  String
+  email     String
+  phone     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("RECIPIENTS")
+}
+
+model Location {
+  id      Int    @id @default(autoincrement())
+  code    String @unique
+  name    String
+  address String
+  phone   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("LOCATIONS")
+}
+
+model Appointment {
+  id        Int               @id @default(autoincrement())
+  date      DateTime
+  status    AppointmentStatus @default(RESERVED)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@map("APPOINTMENTS")
+}
+
+enum AppointmentStatus {
+  RESERVED
+  CONFIRMED
+  CANCELLED
+
+  @@map("APPOINTMENT_STATUS")
+}

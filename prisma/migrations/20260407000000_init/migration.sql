@@ -1,0 +1,46 @@
+-- CreateEnum
+CREATE TYPE "APPOINTMENT_STATUS" AS ENUM ('RESERVED', 'CONFIRMED', 'CANCELLED');
+
+-- CreateTable
+CREATE TABLE "RECIPIENTS" (
+    "id" SERIAL NOT NULL,
+    "document" TEXT NOT NULL,
+    "firstName" TEXT NOT NULL,
+    "lastName" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "RECIPIENTS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "LOCATIONS" (
+    "id" SERIAL NOT NULL,
+    "code" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "address" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "LOCATIONS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "APPOINTMENTS" (
+    "id" SERIAL NOT NULL,
+    "date" TIMESTAMP(3) NOT NULL,
+    "status" "APPOINTMENT_STATUS" NOT NULL DEFAULT 'RESERVED',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "APPOINTMENTS_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "RECIPIENTS_document_key" ON "RECIPIENTS"("document");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "LOCATIONS_code_key" ON "LOCATIONS"("code");
